@@ -1,21 +1,15 @@
 const prompt = require("prompt-sync")
 
 function solve1 () {
-    let isPalindrome = function (x){
-        let num = x;
-
-        if(x < 0 || x % 10 === 0 && x !== 0){
-            return false;
+    let twoSum = function (x){
+        for (let i = 0; i < nums.length; i++) {
+            for (let j = i + 1; j < nums.length; j++) {
+                if (nums[i] + nums[j] === target) {
+                    return [i, j];
+                }
+            }
         }
-
-        let reversed = 0;
-        while(x){
-            let lastDigit = x % 10;
-            reversed = reversed * 10 + lastDigit
-            x = Math.floor(x / 10);
-        }
-
-        return num == reversed;
+        return [];
     }
 
     let input = prompt();
